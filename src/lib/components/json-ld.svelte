@@ -11,5 +11,6 @@
 </script>
 
 <svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- `html` is a JSON.stringify() of `data` with `<` escaped, not raw markup -->
 	{@html html}
 </svelte:head>

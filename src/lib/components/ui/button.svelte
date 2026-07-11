@@ -42,6 +42,7 @@
 </script>
 
 {#if href}
+	<!-- eslint-disable svelte/no-navigation-without-resolve -- callers pass an already-resolved href (see site-header.svelte) -->
 	<a
 		{href}
 		class={cn(buttonVariants({ variant, size }), className)}
@@ -49,6 +50,7 @@
 	>
 		{@render children?.()}
 	</a>
+	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else}
 	<button
 		type={(rest as HTMLButtonAttributes).type ?? 'button'}

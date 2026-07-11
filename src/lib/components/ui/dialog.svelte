@@ -13,7 +13,7 @@
 		open?: boolean;
 		title: string;
 		description?: string;
-		children: Snippet;
+		children?: Snippet;
 		footer?: Snippet;
 	} = $props();
 </script>
@@ -33,9 +33,11 @@
 					{description}
 				</DialogPrimitive.Description>
 			{/if}
-			<div class="mt-4">
-				{@render children()}
-			</div>
+			{#if children}
+				<div class="mt-4">
+					{@render children()}
+				</div>
+			{/if}
 			{#if footer}
 				<div class="mt-6 flex justify-end gap-2">
 					{@render footer()}

@@ -123,20 +123,18 @@
 </div>
 
 <Dialog bind:open={dialogOpen} title={editing ? m.notes_title_label() : m.notes_new()}>
-	{#snippet children()}
-		<div class="flex flex-col gap-4">
-			<div class="flex flex-col gap-1.5">
-				<Label for="note-title">{m.notes_title_label()}</Label>
-				<Input id="note-title" bind:value={title} />
-				{#if fieldErrors.title}<p class="text-sm text-destructive">{fieldErrors.title}</p>{/if}
-			</div>
-			<div class="flex flex-col gap-1.5">
-				<Label for="note-content">{m.notes_content_label()}</Label>
-				<Input id="note-content" bind:value={content} />
-				{#if fieldErrors.content}<p class="text-sm text-destructive">{fieldErrors.content}</p>{/if}
-			</div>
+	<div class="flex flex-col gap-4">
+		<div class="flex flex-col gap-1.5">
+			<Label for="note-title">{m.notes_title_label()}</Label>
+			<Input id="note-title" bind:value={title} />
+			{#if fieldErrors.title}<p class="text-sm text-destructive">{fieldErrors.title}</p>{/if}
 		</div>
-	{/snippet}
+		<div class="flex flex-col gap-1.5">
+			<Label for="note-content">{m.notes_content_label()}</Label>
+			<Input id="note-content" bind:value={content} />
+			{#if fieldErrors.content}<p class="text-sm text-destructive">{fieldErrors.content}</p>{/if}
+		</div>
+	</div>
 	{#snippet footer()}
 		<Button variant="outline" onclick={() => (dialogOpen = false)}>{m.notes_cancel()}</Button>
 		<Button onclick={submit} disabled={saveMutation.isPending}>{m.notes_save()}</Button>
@@ -148,7 +146,6 @@
 	title={m.notes_delete_confirm_title()}
 	description={m.notes_delete_confirm_description()}
 >
-	{#snippet children()}{/snippet}
 	{#snippet footer()}
 		<Button variant="outline" onclick={() => (deleteDialogOpen = false)}>{m.notes_cancel()}</Button>
 		<Button

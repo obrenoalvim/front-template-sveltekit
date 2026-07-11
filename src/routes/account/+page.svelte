@@ -113,7 +113,6 @@
 	title={m.account_delete_confirm_title()}
 	description={m.account_delete_confirm_description()}
 >
-	{#snippet children()}{/snippet}
 	{#snippet footer()}
 		<Button variant="outline" onclick={() => (deleteDialogOpen = false)}>
 			{m.account_delete_cancel()}
