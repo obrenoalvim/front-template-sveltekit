@@ -1,0 +1,12 @@
+# Front Template (SvelteKit)
+
+A SvelteKit front-end template: authentication, i18n (en/pt), dark mode, forms and a
+reference CRUD example, integrated with back-template-spring over a server-side (BFF)
+API client.
+
+## Pages
+
+- /: overview
+- /login, /register, /forgot-password, /reset-password, /verify-email: auth flows
+- /account: change password, delete account (requires login)
+- /notes: reference CRUD example (requires login)
