@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run test:unit -- --run
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      SPRING_API_URL: http://localhost:8081
+      PUBLIC_APP_URL: http://localhost:4173
+      E2E_TEST_EMAIL: e2e@example.com
+      E2E_TEST_PASSWORD: e2e-test-password-123
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out back-template-spring
+        uses: actions/checkout@v7
+        with:
+          repository: obrenoalvim/back-template-spring
+          path: back-template-spring
+
+      - name: Start back-template-spring
+        working-directory: back-template-spring
+        run: |
+          echo "JWT_SECRET=ci-test-secret-must-be-at-least-32-characters-long" >> .env
+          docker compose up -d --build --wait
+
+      - name: Seed a pre-verified e2e test user
+        working-directory: back-template-spring
+        run: |
+          curl -sf -X POST http://localhost:8081/auth/register \
+            -H 'Content-Type: application/json' \
+            -d "{\"email\":\"$E2E_TEST_EMAIL\",\"password\":\"$E2E_TEST_PASSWORD\"}"
+          docker compose exec -T db psql -U postgres -d backtemplate \
+            -c "UPDATE users SET email_verified = true WHERE email = '$E2E_TEST_EMAIL';"
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
