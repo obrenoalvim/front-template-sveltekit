@@ -122,7 +122,7 @@
 	</Card>
 </div>
 
-<Dialog bind:open={dialogOpen} title={editing ? m.notes_title_label() : m.notes_new()}>
+<Dialog bind:open={dialogOpen} title={editing ? m.notes_edit() : m.notes_new()}>
 	<div class="flex flex-col gap-4">
 		<div class="flex flex-col gap-1.5">
 			<Label for="note-title">{m.notes_title_label()}</Label>

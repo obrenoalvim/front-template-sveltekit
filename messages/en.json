@@ -58,6 +58,7 @@
 
 	"notes_title": "Notes",
 	"notes_new": "New note",
+	"notes_edit": "Edit note",
 	"notes_empty": "No notes yet.",
 	"notes_title_label": "Title",
 	"notes_content_label": "Content",
