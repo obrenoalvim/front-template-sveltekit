@@ -45,6 +45,7 @@
 	},
 	"dependencies": {
 		"@lucide/svelte": "^1.24.0",
+		"@tanstack/svelte-query": "^6.1.36",
 		"bits-ui": "^2.18.1",
 		"clsx": "^2.1.1",
 		"mode-watcher": "^1.1.0",

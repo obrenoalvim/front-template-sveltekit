@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends Record<string, unknown>">
+	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils';
 
 	type Column = { key: string; label: string; sortable?: boolean };
@@ -7,8 +8,15 @@
 		columns,
 		rows,
 		pageSize = 10,
-		class: className
-	}: { columns: Column[]; rows: T[]; pageSize?: number; class?: string } = $props();
+		class: className,
+		rowActions
+	}: {
+		columns: Column[];
+		rows: T[];
+		pageSize?: number;
+		class?: string;
+		rowActions?: Snippet<[T]>;
+	} = $props();
 
 	let sortKey = $state<string | null>(null);
 	let sortDir = $state<'asc' | 'desc'>('asc');
@@ -62,6 +70,7 @@
 						{/if}
 					</th>
 				{/each}
+				{#if rowActions}<th></th>{/if}
 			</tr>
 		</thead>
 		<tbody>
@@ -70,6 +79,9 @@
 					{#each columns as col (col.key)}
 						<td class="p-2">{row[col.key] as string}</td>
 					{/each}
+					{#if rowActions}
+						<td class="p-2 text-right">{@render rowActions(row)}</td>
+					{/if}
 				</tr>
 			{/each}
 		</tbody>
