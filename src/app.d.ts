@@ -9,6 +9,9 @@ declare global {
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}
+		namespace Superforms {
+			type Message = { status: 'success' | 'error'; text: string };
+		}
 	}
 }
 

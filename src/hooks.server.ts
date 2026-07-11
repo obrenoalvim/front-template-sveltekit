@@ -2,6 +2,7 @@ import type { Handle } from '@sveltejs/kit';
 import { sequence } from '@sveltejs/kit/hooks';
 import { getTextDirection } from '$lib/paraglide/runtime';
 import { paraglideMiddleware } from '$lib/paraglide/server';
+import { resolveSession } from '$lib/server/session';
 
 const handleParaglide: Handle = ({ event, resolve }) =>
 	paraglideMiddleware(event.request, ({ request, locale }) => {
@@ -15,9 +16,8 @@ const handleParaglide: Handle = ({ event, resolve }) =>
 		});
 	});
 
-// Populated with the decoded session in the auth flow task; no-op until then.
-const handleAuth: Handle = ({ event, resolve }) => {
-	event.locals.user = null;
+const handleAuth: Handle = async ({ event, resolve }) => {
+	await resolveSession(event);
 	return resolve(event);
 };
 
