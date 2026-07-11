@@ -25,18 +25,36 @@
 
 <script lang="ts">
 	import { cn } from '$lib/utils';
-	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+
+	type Props = { variant?: ButtonVariant; size?: ButtonSize } & (
+		({ href: string } & HTMLAnchorAttributes) | ({ href?: undefined } & HTMLButtonAttributes)
+	);
 
 	let {
 		class: className,
 		variant = 'default',
 		size = 'default',
-		type = 'button',
+		href,
 		children,
 		...rest
-	}: HTMLButtonAttributes & { variant?: ButtonVariant; size?: ButtonSize } = $props();
+	}: Props = $props();
 </script>
 
-<button {type} class={cn(buttonVariants({ variant, size }), className)} {...rest}>
-	{@render children?.()}
-</button>
+{#if href}
+	<a
+		{href}
+		class={cn(buttonVariants({ variant, size }), className)}
+		{...rest as HTMLAnchorAttributes}
+	>
+		{@render children?.()}
+	</a>
+{:else}
+	<button
+		type={(rest as HTMLButtonAttributes).type ?? 'button'}
+		class={cn(buttonVariants({ variant, size }), className)}
+		{...rest as HTMLButtonAttributes}
+	>
+		{@render children?.()}
+	</button>
+{/if}

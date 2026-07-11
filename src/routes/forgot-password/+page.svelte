@@ -32,7 +32,7 @@
 			<CardTitle>{m.forgot_password_title()}</CardTitle>
 		</CardHeader>
 		<CardContent>
-			<form method="POST" use:enhance class="flex flex-col gap-4">
+			<form method="POST" novalidate use:enhance class="flex flex-col gap-4">
 				<div class="flex flex-col gap-1.5">
 					<Label for="email">{m.auth_email_label()}</Label>
 					<Input

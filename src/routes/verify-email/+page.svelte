@@ -17,7 +17,7 @@
 			<p class={data.success ? '' : 'text-destructive'}>
 				{data.success ? m.verify_email_success() : m.verify_email_error()}
 			</p>
-			<a href={resolve('/login')}><Button class="w-full">{m.nav_login()}</Button></a>
+			<Button href={resolve('/login')} class="w-full">{m.nav_login()}</Button>
 		</CardContent>
 	</Card>
 </div>

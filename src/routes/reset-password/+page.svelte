@@ -29,7 +29,7 @@
 			<CardTitle>{m.reset_password_title()}</CardTitle>
 		</CardHeader>
 		<CardContent>
-			<form method="POST" use:enhance class="flex flex-col gap-4">
+			<form method="POST" novalidate use:enhance class="flex flex-col gap-4">
 				<input type="hidden" name="token" bind:value={$form.token} />
 
 				<div class="flex flex-col gap-1.5">

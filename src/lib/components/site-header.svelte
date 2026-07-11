@@ -27,12 +27,8 @@
 				<Button type="submit" variant="ghost" size="sm">{m.nav_logout()}</Button>
 			</form>
 		{:else}
-			<a href={resolve('/login')}>
-				<Button variant="ghost" size="sm">{m.nav_login()}</Button>
-			</a>
-			<a href={resolve('/register')}>
-				<Button size="sm">{m.nav_register()}</Button>
-			</a>
+			<Button href={resolve('/login')} variant="ghost" size="sm">{m.nav_login()}</Button>
+			<Button href={resolve('/register')} size="sm">{m.nav_register()}</Button>
 		{/if}
 	</div>
 </header>

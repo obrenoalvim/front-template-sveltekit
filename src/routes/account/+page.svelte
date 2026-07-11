@@ -39,7 +39,13 @@
 			<CardTitle>{m.account_change_password_title()}</CardTitle>
 		</CardHeader>
 		<CardContent>
-			<form method="POST" action="?/changePassword" use:enhance class="flex flex-col gap-4">
+			<form
+				method="POST"
+				action="?/changePassword"
+				novalidate
+				use:enhance
+				class="flex flex-col gap-4"
+			>
 				<div class="flex flex-col gap-1.5">
 					<Label for="currentPassword">{m.auth_current_password_label()}</Label>
 					<Input
