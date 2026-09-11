@@ -2,6 +2,8 @@ English | [Português](README.pt.md)
 
 # front-template-sveltekit
 
+[![CI](https://github.com/obrenoalvim/front-template-sveltekit/actions/workflows/ci.yml/badge.svg)](https://github.com/obrenoalvim/front-template-sveltekit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Production-ready front-end template: SvelteKit 2 (Svelte 5), TypeScript, Tailwind CSS v4, a copy-in UI kit, i18n, dark mode, forms, and a reference CRUD example, all wired against [back-template-spring](https://github.com/obrenoalvim/back-template-spring) over a server-side (BFF) API client. Clone it, point it at a running backend, and start building your first feature instead of your fifth auth integration.
 
 ## Contents
