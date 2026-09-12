@@ -2,7 +2,6 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"app_name": "Front Template",
 
-	"nav_home": "Início",
 	"nav_notes": "Notas",
 	"nav_account": "Conta",
 	"nav_login": "Entrar",
@@ -23,7 +22,6 @@
 	"login_submit": "Entrar",
 	"login_no_account": "Ainda não tem conta?",
 	"login_forgot_password": "Esqueceu sua senha?",
-	"login_success": "Bem-vindo de volta!",
 	"login_error_invalid_credentials": "Email ou senha inválidos.",
 
 	"register_title": "Criar conta",

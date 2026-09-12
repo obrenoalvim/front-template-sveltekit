@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { locales, localizeHref, getLocale } from '$lib/paraglide/runtime';
+	import * as m from '$lib/paraglide/messages';
 
 	const localeLabels: Record<string, string> = { en: 'EN', pt: 'PT' };
 </script>
 
 <label class="flex items-center gap-1 text-sm">
-	<span class="sr-only">Language</span>
+	<span class="sr-only">{m.language_label()}</span>
 	<select
 		class="rounded-md border border-input bg-background px-2 py-1 text-sm"
 		value={getLocale()}
