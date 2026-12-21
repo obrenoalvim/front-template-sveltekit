@@ -1,4 +1,4 @@
-import { env } from '$lib/server/env';
+import { env } from '#lib/server/env.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = () => {

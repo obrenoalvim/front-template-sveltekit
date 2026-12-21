@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import Seo from '$lib/components/seo.svelte';
-	import JsonLd from '$lib/components/json-ld.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import Seo from '#lib/components/seo.svelte';
+	import JsonLd from '#lib/components/json-ld.svelte';
 </script>
 
 <Seo title={`${m.app_name()} — ${m.home_title()}`} description={m.home_subtitle()} />

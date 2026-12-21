@@ -4,7 +4,7 @@ English | [Português](README.pt.md)
 
 [![CI](https://github.com/obrenoalvim/front-template-sveltekit/actions/workflows/ci.yml/badge.svg)](https://github.com/obrenoalvim/front-template-sveltekit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Production-ready front-end template: SvelteKit 2 (Svelte 5), TypeScript, Tailwind CSS v4, a copy-in UI kit, i18n, dark mode, forms, and a reference CRUD example, all wired against [back-template-spring](https://github.com/obrenoalvim/back-template-spring) over a server-side (BFF) API client. Clone it, point it at a running backend, and start building your first feature instead of your fifth auth integration.
+Production-ready front-end template: SvelteKit 3 (Svelte 5), TypeScript, Tailwind CSS v4, a copy-in UI kit, i18n, dark mode, forms, and a reference CRUD example, all wired against [back-template-spring](https://github.com/obrenoalvim/back-template-spring) over a server-side (BFF) API client. Clone it, point it at a running backend, and start building your first feature instead of your fifth auth integration.
 
 ## Contents
 
@@ -137,7 +137,7 @@ Full flow against Spring's `/auth/*` endpoints, all server-side (see [Architectu
 
 ## i18n
 
-Locales live in `messages/en.json` / `messages/pt.json`. `en` is the default and unprefixed (`/login`); `pt` is prefixed (`/pt/login`) via Paraglide's `strategy: ["url", "cookie", "baseLocale"]` in `vite.config.ts`. The `"url"` strategy is required for the prefix to actually change the active locale, not just decorate the URL (the scaffolded default omits it). `src/lib/components/language-switcher.svelte` is the header's selector, using `localizeHref`/`getLocale` from the generated `$lib/paraglide/runtime`. `src/lib/schemas.ts` exports schema-**factory functions** (not static schemas) so Zod error messages are read from Paraglide at request/validation time, in the current locale, not baked in at module load.
+Locales live in `messages/en.json` / `messages/pt.json`. `en` is the default and unprefixed (`/login`); `pt` is prefixed (`/pt/login`) via Paraglide's `strategy: ["url", "cookie", "baseLocale"]` in `vite.config.ts`. The `"url"` strategy is required for the prefix to actually change the active locale, not just decorate the URL (the scaffolded default omits it). `src/lib/components/language-switcher.svelte` is the header's selector, using `localizeHref`/`getLocale` from the generated `#lib/paraglide/runtime.js`. `src/lib/schemas.ts` exports schema-**factory functions** (not static schemas) so Zod error messages are read from Paraglide at request/validation time, in the current locale, not baked in at module load.
 
 ## Requests and logging
 

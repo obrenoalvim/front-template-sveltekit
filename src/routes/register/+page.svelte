@@ -2,7 +2,7 @@
 	import { superForm } from 'sveltekit-superforms';
 	import { toast } from 'svelte-sonner';
 	import { resolve } from '$app/paths';
-	import * as m from '$lib/paraglide/messages';
+	import * as m from '#lib/paraglide/messages.js';
 	import {
 		Button,
 		Card,
@@ -11,7 +11,7 @@
 		CardContent,
 		Input,
 		Label
-	} from '$lib/components/ui';
+	} from '#lib/components/ui/index.ts';
 
 	let { data } = $props();
 
@@ -62,7 +62,7 @@
 			</form>
 
 			<div class="mt-4 text-sm text-muted-foreground">
-				<a href={resolve('/login')} class="hover:text-foreground">{m.register_have_account()}</a>
+				<a href={resolve('login')} class="hover:text-foreground">{m.register_have_account()}</a>
 			</div>
 		</CardContent>
 	</Card>

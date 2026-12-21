@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/server/api-client';
-import { genericApiErrorMessage } from '$lib/server/api-error-message';
+import { ApiError } from '#lib/server/api-client.ts';
+import { genericApiErrorMessage } from '#lib/server/api-error-message.ts';
 
 const apiFetch = vi.hoisted(() => vi.fn());
 
-vi.mock('$lib/server/api-client', async (original) => ({
-	...(await original<typeof import('$lib/server/api-client')>()),
+vi.mock('#lib/server/api-client.ts', async (original) => ({
+	...(await original<typeof import('#lib/server/api-client.ts')>()),
 	apiFetch
 }));
-vi.mock('$lib/server/require-user', () => ({ requireUser: vi.fn() }));
+vi.mock('#lib/server/require-user.ts', () => ({ requireUser: vi.fn() }));
 
 const { actions } = await import('./+page.server');
 

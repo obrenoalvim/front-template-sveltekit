@@ -3,7 +3,7 @@
 	import { toast } from 'svelte-sonner';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import * as m from '$lib/paraglide/messages';
+	import * as m from '#lib/paraglide/messages.js';
 	import {
 		Button,
 		Card,
@@ -12,7 +12,7 @@
 		CardContent,
 		Input,
 		Label
-	} from '$lib/components/ui';
+	} from '#lib/components/ui/index.ts';
 
 	let { data } = $props();
 
@@ -64,10 +64,11 @@
 			</form>
 
 			<div class="mt-4 flex justify-between text-sm text-muted-foreground">
-				<a href={resolve('/register')} class="hover:text-foreground">{m.login_no_account()}</a>
-				<a href={resolve('/forgot-password')} class="hover:text-foreground"
-					>{m.login_forgot_password()}</a
-				>
+				<a href={resolve('register')} class="hover:text-foreground">{m.login_no_account()}</a>
+
+				<a href={resolve('forgot-password')} class="hover:text-foreground">
+					{m.login_forgot_password()}
+				</a>
 			</div>
 		</CardContent>
 	</Card>

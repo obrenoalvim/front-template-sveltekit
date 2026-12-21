@@ -1,10 +1,18 @@
 <script lang="ts">
 	import { createQuery, createMutation, useQueryClient } from '@tanstack/svelte-query';
 	import { toast } from 'svelte-sonner';
-	import * as m from '$lib/paraglide/messages';
-	import { noteSchema } from '$lib/schemas';
-	import { notesApi, type Note } from '$lib/notes-client';
-	import { Button, Card, CardContent, Dialog, Input, Label, Table } from '$lib/components/ui';
+	import * as m from '#lib/paraglide/messages.js';
+	import { noteSchema } from '#lib/schemas.ts';
+	import { notesApi, type Note } from '#lib/notes-client.ts';
+	import {
+		Button,
+		Card,
+		CardContent,
+		Dialog,
+		Input,
+		Label,
+		Table
+	} from '#lib/components/ui/index.ts';
 
 	const queryClient = useQueryClient();
 	const notesQuery = createQuery(() => ({ queryKey: ['notes'], queryFn: notesApi.list }));

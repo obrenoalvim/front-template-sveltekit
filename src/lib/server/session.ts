@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { apiFetch, ApiError } from './api-client';
 import {
 	getSessionCookies,

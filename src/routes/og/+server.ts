@@ -1,6 +1,6 @@
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import * as m from '$lib/paraglide/messages';
+import * as m from '#lib/paraglide/messages.js';
 import type { RequestHandler } from './$types';
 
 let fontPromise: Promise<ArrayBuffer> | undefined;

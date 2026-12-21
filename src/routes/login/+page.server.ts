@@ -1,13 +1,13 @@
 import { redirect } from '@sveltejs/kit';
 import { fail, message, superValidate } from 'sveltekit-superforms';
 import { zod4 as zod } from 'sveltekit-superforms/adapters';
-import { dev } from '$app/environment';
-import { loginSchema } from '$lib/schemas';
-import * as m from '$lib/paraglide/messages';
-import { apiFetch, ApiError } from '$lib/server/api-client';
-import { setSessionCookies } from '$lib/server/auth-cookies';
-import { genericApiErrorMessage } from '$lib/server/api-error-message';
-import type { TokenResponse } from '$lib/server/spring-types';
+import { dev } from '$app/env';
+import { loginSchema } from '#lib/schemas.ts';
+import * as m from '#lib/paraglide/messages.js';
+import { apiFetch, ApiError } from '#lib/server/api-client.ts';
+import { setSessionCookies } from '#lib/server/auth-cookies.ts';
+import { genericApiErrorMessage } from '#lib/server/api-error-message.ts';
+import type { TokenResponse } from '#lib/server/spring-types.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
@@ -41,7 +41,7 @@ export const actions: Actions = {
 			);
 		}
 
-		const redirectTo = event.url.searchParams.get('redirectTo');
-		redirect(303, redirectTo && redirectTo.startsWith('/') ? redirectTo : '/');
+		const target = new URL(event.url.searchParams.get('redirectTo') ?? '/', event.url);
+		redirect(303, target.origin === event.url.origin ? target.pathname + target.search : '/');
 	}
 };

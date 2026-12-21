@@ -1,7 +1,7 @@
-import { json, error } from '@sveltejs/kit';
-import { apiFetch, ApiError } from '$lib/server/api-client';
-import { getSessionCookies } from '$lib/server/auth-cookies';
-import type { NoteRequest, NoteResponse } from '$lib/server/spring-types';
+import { error } from '@sveltejs/kit';
+import { apiFetch, ApiError } from '#lib/server/api-client.ts';
+import { getSessionCookies } from '#lib/server/auth-cookies.ts';
+import type { NoteRequest, NoteResponse } from '#lib/server/spring-types.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {
@@ -10,7 +10,7 @@ export const GET: RequestHandler = async (event) => {
 
 	try {
 		const notes = await apiFetch<NoteResponse[]>('/api/notes', { accessToken, fetch: event.fetch });
-		return json(notes);
+		return Response.json(notes);
 	} catch (err) {
 		if (err instanceof ApiError) error(err.status, err.message);
 		throw err;
@@ -29,7 +29,7 @@ export const POST: RequestHandler = async (event) => {
 			accessToken,
 			fetch: event.fetch
 		});
-		return json(note, { status: 201 });
+		return Response.json(note, { status: 201 });
 	} catch (err) {
 		if (err instanceof ApiError) error(err.status, err.message);
 		throw err;

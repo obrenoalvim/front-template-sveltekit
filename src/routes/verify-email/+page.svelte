@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import * as m from '$lib/paraglide/messages';
-	import { Button, Card, CardHeader, CardTitle, CardContent } from '$lib/components/ui';
+	import * as m from '#lib/paraglide/messages.js';
+	import { Button, Card, CardHeader, CardTitle, CardContent } from '#lib/components/ui/index.ts';
 
 	let { data } = $props();
 </script>
@@ -17,7 +17,7 @@
 			<p class={data.success ? '' : 'text-destructive'}>
 				{data.success ? m.verify_email_success() : m.verify_email_error()}
 			</p>
-			<Button href={resolve('/login')} class="w-full">{m.nav_login()}</Button>
+			<Button href={resolve('login')} class="w-full">{m.nav_login()}</Button>
 		</CardContent>
 	</Card>
 </div>

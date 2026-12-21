@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { superForm } from 'sveltekit-superforms';
 	import { toast } from 'svelte-sonner';
-	import * as m from '$lib/paraglide/messages';
+	import * as m from '#lib/paraglide/messages.js';
 	import {
 		Button,
 		Card,
@@ -10,7 +10,7 @@
 		CardContent,
 		Input,
 		Label
-	} from '$lib/components/ui';
+	} from '#lib/components/ui/index.ts';
 
 	let { data } = $props();
 
@@ -45,9 +45,9 @@
 					{#if $errors.email}<p class="text-sm text-destructive">{$errors.email}</p>{/if}
 				</div>
 
-				<Button type="submit" disabled={$submitting} class="w-full"
-					>{m.forgot_password_submit()}</Button
-				>
+				<Button type="submit" disabled={$submitting} class="w-full">
+					{m.forgot_password_submit()}
+				</Button>
 			</form>
 		</CardContent>
 	</Card>

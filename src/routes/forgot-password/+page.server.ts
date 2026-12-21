@@ -1,9 +1,9 @@
 import { fail, message, superValidate } from 'sveltekit-superforms';
 import { zod4 as zod } from 'sveltekit-superforms/adapters';
-import { forgotPasswordSchema } from '$lib/schemas';
-import * as m from '$lib/paraglide/messages';
-import { apiFetch, ApiError } from '$lib/server/api-client';
-import { genericApiErrorMessage } from '$lib/server/api-error-message';
+import { forgotPasswordSchema } from '#lib/schemas.ts';
+import * as m from '#lib/paraglide/messages.js';
+import { apiFetch, ApiError } from '#lib/server/api-client.ts';
+import { genericApiErrorMessage } from '#lib/server/api-error-message.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import * as m from '$lib/paraglide/messages';
+import * as m from '#lib/paraglide/messages.js';
 
 // Schemas read Paraglide messages at call time so validation errors come back
 // in the request's locale (functions, not module-level constants).

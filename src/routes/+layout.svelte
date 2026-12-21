@@ -2,9 +2,9 @@
 	import { ModeWatcher } from 'mode-watcher';
 	import { Toaster } from 'svelte-sonner';
 	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
-	import SiteHeader from '$lib/components/site-header.svelte';
+	import SiteHeader from '#lib/components/site-header.svelte';
 	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.svg';
 
 	let { data, children } = $props();
 

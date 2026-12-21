@@ -1,18 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { env } from '$env/dynamic/public';
+	import { PUBLIC_APP_URL } from '$app/env/public';
 
-	let {
-		title,
-		description,
-		image
-	}: {
-		title: string;
-		description: string;
-		image?: string;
-	} = $props();
-
-	const appUrl = env.PUBLIC_APP_URL || 'http://localhost:5173';
+	let { title, description, image }: { title: string; description: string; image?: string } =
+		$props();
+	const appUrl = PUBLIC_APP_URL || 'http://localhost:5173';
 	let canonical = $derived(new URL(page.url.pathname, appUrl).toString());
 	let ogImage = $derived(image ?? `${appUrl}/og?title=${encodeURIComponent(title)}`);
 </script>

@@ -1,8 +1,8 @@
 import pino from 'pino';
-import { dev } from '$app/environment';
-import { env as privateEnv } from '$env/dynamic/private';
+import { dev } from '$app/env';
+import { LOG_LEVEL } from '$app/env/private';
 
 export const logger = pino({
-	level: privateEnv.LOG_LEVEL || (dev ? 'debug' : 'info'),
+	level: LOG_LEVEL || (dev ? 'debug' : 'info'),
 	transport: dev ? { target: 'pino-pretty', options: { colorize: true } } : undefined
 });

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { locales, localizeHref, getLocale } from '$lib/paraglide/runtime';
-	import * as m from '$lib/paraglide/messages';
+	import { locales, localizeHref, getLocale } from '#lib/paraglide/runtime.js';
+	import * as m from '#lib/paraglide/messages.js';
 
 	const localeLabels: Record<string, string> = { en: 'EN', pt: 'PT' };
 </script>

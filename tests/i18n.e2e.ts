@@ -10,6 +10,6 @@ test('switches language and localizes the URL', async ({ page }) => {
 		'Template de front-end SvelteKit'
 	);
 
-	await page.getByLabel('Language').selectOption('en');
+	await page.getByLabel('Idioma').selectOption('en');
 	await expect(page).toHaveURL('/');
 });

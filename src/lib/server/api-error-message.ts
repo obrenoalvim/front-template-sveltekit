@@ -1,4 +1,4 @@
-import * as m from '$lib/paraglide/messages';
+import * as m from '#lib/paraglide/messages.js';
 import { ApiError } from './api-client';
 
 /** Generic fallback translation for a Spring `error.code` — call sites override the codes they care about. */

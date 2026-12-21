@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { superForm } from 'sveltekit-superforms';
 	import { toast } from 'svelte-sonner';
-	import * as m from '$lib/paraglide/messages';
+	import * as m from '#lib/paraglide/messages.js';
 	import {
 		Button,
 		Card,
@@ -12,7 +12,7 @@
 		Input,
 		Label,
 		Dialog
-	} from '$lib/components/ui';
+	} from '#lib/components/ui/index.ts';
 
 	let { data, form: result } = $props();
 

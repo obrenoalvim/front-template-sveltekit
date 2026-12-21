@@ -1,5 +1,5 @@
-import { env } from '$lib/server/env';
-import { locales, localizeHref } from '$lib/paraglide/runtime';
+import { env } from '#lib/server/env.ts';
+import { locales, localizeHref } from '#lib/paraglide/runtime.js';
 import type { RequestHandler } from './$types';
 
 const PUBLIC_PATHS = ['/', '/login', '/register', '/forgot-password'];

@@ -1,4 +1,4 @@
-import { apiFetch, ApiError } from '$lib/server/api-client';
+import { apiFetch, ApiError } from '#lib/server/api-client.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url, fetch }) => {

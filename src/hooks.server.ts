@@ -1,21 +1,18 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
-import { getTextDirection } from '$lib/paraglide/runtime';
-import { paraglideMiddleware } from '$lib/paraglide/server';
-import { resolveSession } from '$lib/server/session';
-import { logger } from '$lib/server/logger';
+import { sequence, type Handle, type HandleServerError } from '@sveltejs/kit/hooks';
+import { getTextDirection } from '#lib/paraglide/runtime.js';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
+import { resolveSession } from '#lib/server/session.ts';
+import { logger } from '#lib/server/logger.ts';
 
 const handleParaglide: Handle = ({ event, resolve }) =>
-	paraglideMiddleware(event.request, ({ request, locale }) => {
-		event.request = request;
-
-		return resolve(event, {
+	paraglideMiddleware(event.request, ({ locale }) =>
+		resolve(event, {
 			transformPageChunk: ({ html }) =>
 				html
 					.replace('%paraglide.lang%', locale)
 					.replace('%paraglide.dir%', getTextDirection(locale))
-		});
-	});
+		})
+	);
 
 const handleAuth: Handle = async ({ event, resolve }) => {
 	await resolveSession(event);
@@ -39,7 +36,8 @@ const handleLogging: Handle = async ({ event, resolve }) => {
 
 export const handle: Handle = sequence(handleParaglide, handleAuth, handleLogging);
 
-export const handleError: HandleServerError = ({ error, event }) => {
+export const handleError: HandleServerError = ({ kind, error, event }) => {
+	if (kind === 'app' || kind === 'framework') return error;
 	logger.error({ err: error, path: event.url.pathname }, 'unhandled error');
 	return { message: 'Internal error' };
 };
