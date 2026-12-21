@@ -43,6 +43,7 @@
 	"reset_password_success": "Senha redefinida. Você já pode entrar.",
 	"reset_password_error": "Este link de redefinição é inválido ou expirou.",
 
+	"theme_toggle": "Alternar tema",
 	"account_title": "Conta",
 	"account_change_password_title": "Alterar senha",
 	"account_change_password_submit": "Atualizar senha",

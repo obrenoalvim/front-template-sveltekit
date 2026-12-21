@@ -46,7 +46,11 @@ export const actions: Actions = {
 		requireUser(event);
 		const { accessToken } = getSessionCookies(event.cookies);
 
-		await apiFetch('/account', { method: 'DELETE', accessToken, fetch: event.fetch });
+		try {
+			await apiFetch('/account', { method: 'DELETE', accessToken, fetch: event.fetch });
+		} catch (error) {
+			return fail(400, { deleteError: genericApiErrorMessage(error as ApiError) });
+		}
 		clearSessionCookies(event.cookies);
 		redirect(303, '/');
 	}

@@ -14,7 +14,7 @@
 		Dialog
 	} from '$lib/components/ui';
 
-	let { data } = $props();
+	let { data, form: result } = $props();
 
 	const { form, errors, enhance, submitting } = superForm(data.form, {
 		id: 'change-password',
@@ -101,6 +101,9 @@
 			<CardDescription>{m.account_delete_description()}</CardDescription>
 		</CardHeader>
 		<CardContent>
+			{#if result?.deleteError}<p role="alert" class="mb-4 text-sm text-destructive">
+					{result.deleteError}
+				</p>{/if}
 			<Button variant="destructive" onclick={() => (deleteDialogOpen = true)}>
 				{m.account_delete_title()}
 			</Button>

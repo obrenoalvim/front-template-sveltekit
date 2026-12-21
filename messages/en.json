@@ -43,6 +43,7 @@
 	"reset_password_success": "Password reset. You can log in now.",
 	"reset_password_error": "This reset link is invalid or expired.",
 
+	"theme_toggle": "Toggle theme",
 	"account_title": "Account",
 	"account_change_password_title": "Change password",
 	"account_change_password_submit": "Update password",
