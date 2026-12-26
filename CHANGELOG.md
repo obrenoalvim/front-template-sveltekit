@@ -14,7 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - A failed account deletion shows an error on the account page instead of a generic error page, and keeps the session.
 - The theme toggle label is translated.
+- The notes page shows an error when the list fails to load, instead of saying there are no notes.
+- The button that edits a note says "Edit note" instead of "Save".
 
 ### Security
 
+- Logging out revokes the refresh token on the API. It used to clear only the cookies, so a copied token kept working.
 - The login `redirectTo` parameter only accepts addresses inside the app. Values such as `//other.site` used to pass.
