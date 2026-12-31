@@ -99,6 +99,8 @@
 		<CardContent class="pt-6">
 			{#if notesQuery.isPending}
 				<p class="text-sm text-muted-foreground">…</p>
+			{:else if notesQuery.isError}
+				<p role="alert" class="text-sm text-destructive">{m.error_generic()}</p>
 			{:else if rows.length === 0}
 				<p class="text-sm text-muted-foreground">{m.notes_empty()}</p>
 			{:else}
@@ -110,7 +112,7 @@
 								size="sm"
 								onclick={() => openEdit(notesQuery.data!.find((n) => n.id === row.id)!)}
 							>
-								{m.notes_save()}
+								{m.notes_edit()}
 							</Button>
 							<Button
 								variant="ghost"
