@@ -16,6 +16,7 @@
 
 	const queryClient = useQueryClient();
 	const notesQuery = createQuery(() => ({ queryKey: ['notes'], queryFn: notesApi.list }));
+	let notes = $derived(notesQuery.data ?? []);
 
 	let dialogOpen = $state(false);
 	let editing = $state<Note | null>(null);
@@ -59,6 +60,7 @@
 			queryClient.invalidateQueries({ queryKey: ['notes'] });
 			toast.success(m.notes_deleted());
 			deleteTarget = null;
+			deleteDialogOpen = false;
 		},
 		onError: () => toast.error(m.error_generic())
 	}));
@@ -76,15 +78,13 @@
 
 	const columns = [
 		{ key: 'title', label: m.notes_column_title(), sortable: true },
-		{ key: 'updatedAt', label: m.notes_column_updated(), sortable: true }
+		{
+			key: 'updatedAt',
+			label: m.notes_column_updated(),
+			sortable: true,
+			format: (value: unknown) => new Date(value as string).toLocaleString()
+		}
 	];
-
-	let rows = $derived(
-		(notesQuery.data ?? []).map((note) => ({
-			...note,
-			updatedAt: new Date(note.updatedAt).toLocaleString()
-		}))
-	);
 </script>
 
 <svelte:head><title>{m.notes_title()} — {m.app_name()}</title></svelte:head>
@@ -100,25 +100,26 @@
 			{#if notesQuery.isPending}
 				<p class="text-sm text-muted-foreground">…</p>
 			{:else if notesQuery.isError}
-				<p role="alert" class="text-sm text-destructive">{m.error_generic()}</p>
-			{:else if rows.length === 0}
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<p role="alert" class="text-sm text-destructive">{m.error_generic()}</p>
+					<Button variant="outline" size="sm" onclick={() => notesQuery.refetch()}>
+						{m.notes_try_again()}
+					</Button>
+				</div>
+			{:else if notes.length === 0}
 				<p class="text-sm text-muted-foreground">{m.notes_empty()}</p>
 			{:else}
-				<Table {columns} {rows}>
-					{#snippet rowActions(row: (typeof rows)[number])}
+				<Table {columns} rows={notes}>
+					{#snippet rowActions(row: Note)}
 						<div class="flex justify-end gap-2">
-							<Button
-								variant="ghost"
-								size="sm"
-								onclick={() => openEdit(notesQuery.data!.find((n) => n.id === row.id)!)}
-							>
+							<Button variant="ghost" size="sm" onclick={() => openEdit(row)}>
 								{m.notes_edit()}
 							</Button>
 							<Button
 								variant="ghost"
 								size="sm"
 								onclick={() => {
-									deleteTarget = notesQuery.data!.find((n) => n.id === row.id)!;
+									deleteTarget = row;
 									deleteDialogOpen = true;
 								}}
 							>

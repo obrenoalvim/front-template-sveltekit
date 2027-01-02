@@ -73,4 +73,42 @@ describe('Table', () => {
 		await header.click();
 		await expect.poll(sortState).toBe('descending');
 	});
+
+	it('sorts a date column by its real value, not by its formatted text', async () => {
+		const dateColumns = [
+			{
+				key: 'updatedAt',
+				label: 'Updated',
+				sortable: true,
+				format: (value: unknown) =>
+					new Date(value as string).toLocaleDateString('en-US', { timeZone: 'UTC' })
+			}
+		];
+		const dateRows = [{ updatedAt: '2026-12-10T12:00:00Z' }, { updatedAt: '2026-12-09T12:00:00Z' }];
+		render(Table, { columns: dateColumns, rows: dateRows });
+		const header = page.getByRole('button', { name: 'Updated' });
+
+		await header.click();
+		await expect.element(firstDataCell()).toHaveTextContent('12/9/2026');
+
+		await header.click();
+		await expect.element(firstDataCell()).toHaveTextContent('12/10/2026');
+	});
+
+	it('sorts text with locale rules', async () => {
+		const textRows = [
+			{ title: 'Zebra' },
+			{ title: 'abacaxi' },
+			{ title: 'água' },
+			{ title: 'zebra' }
+		];
+		render(Table, { columns, rows: textRows });
+		const header = page.getByRole('button', { name: 'Title' });
+
+		await header.click();
+		await expect.element(firstDataCell()).toHaveTextContent('abacaxi');
+
+		await header.click();
+		await expect.element(firstDataCell()).toHaveTextContent('Zebra');
+	});
 });

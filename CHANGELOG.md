@@ -20,6 +20,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Requests that renew the same expired session at once share one renewal, so the second request no longer signs the user out.
 - The table stays on a valid page and keeps showing rows when the last row of the current page is removed.
 - The table's sortable column header announces its sort order to screen readers through `aria-sort`.
+- The notes table sorts the Updated column by the real date, not by the formatted text, so 9 December comes before 10 December.
+- The table sorts text with locale rules, so `abacaxi` comes before `Zebra` and `água` before `zebra`.
+- The delete note dialog closes after the note is deleted and stays open when the delete fails.
+- Unknown addresses show a translated "Page not found" page with a link to home, instead of the default English page. Other errors show the status code and a generic message.
+- The site header wraps on narrow screens instead of making the page scroll sideways.
+- The notes page has a "Try again" button next to the load error.
 
 ### Security
 

@@ -2,7 +2,12 @@
 	import type { Snippet } from 'svelte';
 	import { cn } from '#lib/utils.ts';
 
-	type Column = { key: string; label: string; sortable?: boolean };
+	type Column = {
+		key: string;
+		label: string;
+		sortable?: boolean;
+		format?: (value: unknown) => string;
+	};
 
 	let {
 		columns,
@@ -39,7 +44,12 @@
 			const av = a[key];
 			const bv = b[key];
 			if (av === bv) return 0;
-			const result = av! > bv! ? 1 : -1;
+			const result =
+				typeof av === 'string' && typeof bv === 'string'
+					? av.localeCompare(bv)
+					: av! > bv!
+						? 1
+						: -1;
 			return sortDir === 'asc' ? result : -result;
 		});
 	});
@@ -85,7 +95,7 @@
 			{#each paged as row, i (i)}
 				<tr class="border-b border-border last:border-0">
 					{#each columns as col (col.key)}
-						<td class="p-2">{row[col.key] as string}</td>
+						<td class="p-2">{col.format ? col.format(row[col.key]) : (row[col.key] as string)}</td>
 					{/each}
 					{#if rowActions}
 						<td class="p-2 text-right">{@render rowActions(row)}</td>
