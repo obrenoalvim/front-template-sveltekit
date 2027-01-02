@@ -27,4 +27,50 @@ describe('Table', () => {
 		await header.click();
 		await expect.element(firstDataCell()).toHaveTextContent('Charlie');
 	});
+
+	it('keeps a valid page and its rows when the last row of the page is removed', async () => {
+		const { rerender } = render(Table, { columns, rows, pageSize: 2 });
+		await page.getByRole('button', { name: 'Next' }).click();
+		await expect.element(page.getByText('Page 2 of 2')).toBeInTheDocument();
+
+		await rerender({ columns, rows: rows.slice(0, 2), pageSize: 2 });
+
+		await expect.element(page.getByRole('cell', { name: 'Charlie' })).toBeInTheDocument();
+		await expect.element(page.getByRole('cell', { name: 'Alice' })).toBeInTheDocument();
+		await expect.element(page.getByRole('button', { name: 'Next' })).not.toBeInTheDocument();
+	});
+
+	it('clamps the page when rows shrink and Prev goes to the page before', async () => {
+		const fiveRows = [
+			{ title: 'A' },
+			{ title: 'B' },
+			{ title: 'C' },
+			{ title: 'D' },
+			{ title: 'E' }
+		];
+		const { rerender } = render(Table, { columns, rows: fiveRows, pageSize: 2 });
+		await page.getByRole('button', { name: 'Next' }).click();
+		await page.getByRole('button', { name: 'Next' }).click();
+		await expect.element(page.getByText('Page 3 of 3')).toBeInTheDocument();
+
+		await rerender({ columns, rows: fiveRows.slice(0, 4), pageSize: 2 });
+		await expect.element(page.getByText('Page 2 of 2')).toBeInTheDocument();
+
+		await page.getByRole('button', { name: 'Prev' }).click();
+		await expect.element(page.getByText('Page 1 of 2')).toBeInTheDocument();
+	});
+
+	it('sets aria-sort on the active column through the three states', async () => {
+		render(Table, { columns, rows });
+		const header = page.getByRole('button', { name: 'Title' });
+		const sortState = () => header.element().closest('th')?.getAttribute('aria-sort') ?? null;
+
+		await expect.poll(sortState).toBeNull();
+
+		await header.click();
+		await expect.poll(sortState).toBe('ascending');
+
+		await header.click();
+		await expect.poll(sortState).toBe('descending');
+	});
 });

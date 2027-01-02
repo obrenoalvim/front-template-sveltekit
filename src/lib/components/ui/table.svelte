@@ -45,7 +45,8 @@
 	});
 
 	let totalPages = $derived(Math.max(1, Math.ceil(sorted.length / pageSize)));
-	let paged = $derived(sorted.slice((page - 1) * pageSize, page * pageSize));
+	let currentPage = $derived(Math.min(page, totalPages));
+	let paged = $derived(sorted.slice((currentPage - 1) * pageSize, currentPage * pageSize));
 </script>
 
 <div class={cn('w-full', className)}>
@@ -53,7 +54,14 @@
 		<thead>
 			<tr class="border-b border-border">
 				{#each columns as col (col.key)}
-					<th class="p-2 text-left font-medium text-muted-foreground">
+					<th
+						class="p-2 text-left font-medium text-muted-foreground"
+						aria-sort={sortKey === col.key
+							? sortDir === 'asc'
+								? 'ascending'
+								: 'descending'
+							: undefined}
+					>
 						{#if col.sortable}
 							<button
 								type="button"
@@ -62,7 +70,7 @@
 							>
 								{col.label}
 								{#if sortKey === col.key}
-									<span>{sortDir === 'asc' ? '↑' : '↓'}</span>
+									<span aria-hidden="true">{sortDir === 'asc' ? '↑' : '↓'}</span>
 								{/if}
 							</button>
 						{:else}
@@ -70,7 +78,7 @@
 						{/if}
 					</th>
 				{/each}
-				{#if rowActions}<th></th>{/if}
+				{#if rowActions}<td></td>{/if}
 			</tr>
 		</thead>
 		<tbody>
@@ -89,21 +97,21 @@
 
 	{#if totalPages > 1}
 		<div class="mt-3 flex items-center justify-between text-sm">
-			<span class="text-muted-foreground">Page {page} of {totalPages}</span>
+			<span class="text-muted-foreground">Page {currentPage} of {totalPages}</span>
 			<div class="flex gap-2">
 				<button
 					type="button"
 					class="rounded-md border border-input px-2 py-1 disabled:opacity-50"
-					disabled={page <= 1}
-					onclick={() => (page = page - 1)}
+					disabled={currentPage <= 1}
+					onclick={() => (page = currentPage - 1)}
 				>
 					Prev
 				</button>
 				<button
 					type="button"
 					class="rounded-md border border-input px-2 py-1 disabled:opacity-50"
-					disabled={page >= totalPages}
-					onclick={() => (page = page + 1)}
+					disabled={currentPage >= totalPages}
+					onclick={() => (page = currentPage + 1)}
 				>
 					Next
 				</button>

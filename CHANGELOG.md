@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The button that edits a note says "Edit note" instead of "Save".
 - A temporary API failure (500, 503, 429) while renewing the session no longer signs the user out. Only a rejected refresh token (401 or 403) clears the cookies.
 - Requests that renew the same expired session at once share one renewal, so the second request no longer signs the user out.
+- The table stays on a valid page and keeps showing rows when the last row of the current page is removed.
+- The table's sortable column header announces its sort order to screen readers through `aria-sort`.
 
 ### Security
 
