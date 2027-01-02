@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Unknown addresses show a translated "Page not found" page with a link to home, instead of the default English page. Other errors show the status code and a generic message.
 - The site header wraps on narrow screens instead of making the page scroll sideways.
 - The notes page has a "Try again" button next to the load error.
+- Every page has one first level heading with its title, so screen reader users can jump to it.
 
 ### Security
 

@@ -2,9 +2,11 @@
 	import { cn } from '#lib/utils.ts';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	let { class: className, children, ...rest }: HTMLAttributes<HTMLHeadingElement> = $props();
+	type Props = HTMLAttributes<HTMLHeadingElement> & { as?: 'h1' | 'h2' | 'h3' };
+
+	let { as: tag = 'h2', class: className, children, ...rest }: Props = $props();
 </script>
 
-<h3 class={cn('leading-none font-semibold', className)} {...rest}>
+<svelte:element this={tag} class={cn('leading-none font-semibold', className)} {...rest}>
 	{@render children?.()}
-</h3>
+</svelte:element>

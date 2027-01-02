@@ -11,7 +11,7 @@
 <div class="mx-auto max-w-sm p-6">
 	<Card>
 		<CardHeader>
-			<CardTitle>{m.verify_email_title()}</CardTitle>
+			<CardTitle as="h1">{m.verify_email_title()}</CardTitle>
 		</CardHeader>
 		<CardContent class="flex flex-col gap-4">
 			<p class={data.success ? '' : 'text-destructive'}>

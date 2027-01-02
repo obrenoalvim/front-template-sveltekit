@@ -30,7 +30,7 @@
 <div class="mx-auto max-w-sm p-6">
 	<Card>
 		<CardHeader>
-			<CardTitle>{m.register_title()}</CardTitle>
+			<CardTitle as="h1">{m.register_title()}</CardTitle>
 		</CardHeader>
 		<CardContent>
 			<form method="POST" novalidate use:enhance class="flex flex-col gap-4">
