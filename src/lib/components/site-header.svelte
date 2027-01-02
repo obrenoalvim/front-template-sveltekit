@@ -8,8 +8,10 @@
 	let { user }: { user?: { email: string } | null } = $props();
 </script>
 
-<header class="flex items-center justify-between gap-4 border-b border-border p-3">
-	<nav class="flex items-center gap-4 text-sm">
+<header
+	class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border p-3"
+>
+	<nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
 		<a href={resolve('/')} class="font-semibold">{m.app_name()}</a>
 
 		<a href={resolve('notes')} class="text-muted-foreground hover:text-foreground">
@@ -17,7 +19,7 @@
 		</a>
 	</nav>
 
-	<div class="flex items-center gap-2">
+	<div class="flex flex-wrap items-center gap-2">
 		<LanguageSwitcher />
 		<ThemeToggle />
 		{#if user}

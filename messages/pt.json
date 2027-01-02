@@ -71,6 +71,7 @@
 	"notes_created": "Nota criada.",
 	"notes_updated": "Nota atualizada.",
 	"notes_deleted": "Nota excluída.",
+	"notes_try_again": "Tentar de novo",
 
 	"validation_required": "Este campo é obrigatório.",
 	"validation_email": "Informe um email válido.",
@@ -81,5 +82,8 @@
 	"error_rate_limited": "Muitas tentativas. Aguarde um momento e tente novamente.",
 	"error_unauthorized": "Você precisa entrar para continuar.",
 	"error_forbidden": "Você não tem permissão para fazer isso.",
-	"error_not_found": "Não encontrado."
+	"error_not_found": "Não encontrado.",
+	"error_page_not_found_title": "Página não encontrada",
+	"error_page_not_found_description": "O endereço pode estar errado ou a página pode ter mudado de lugar.",
+	"error_back_home": "Voltar ao início"
 }
