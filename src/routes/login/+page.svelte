@@ -32,7 +32,7 @@
 <div class="mx-auto max-w-sm p-6">
 	<Card>
 		<CardHeader>
-			<CardTitle>{m.login_title()}</CardTitle>
+			<CardTitle as="h1">{m.login_title()}</CardTitle>
 		</CardHeader>
 		<CardContent>
 			<form method="POST" novalidate use:enhance class="flex flex-col gap-4">
